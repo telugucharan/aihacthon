@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI-Powered Student Finance Manager</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f7f8;
+      color: #333;
+    }
+    header {
+      background-color: #2a9d8f;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    main {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 20px;
+      gap: 20px;
+      justify-content: center;
+    }
+    section {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgb(0 0 0 / 0.15);
+      padding: 20px;
+      width: 350px;
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    h2 {
+      color: #264653;
+    }
+    label, input, select, button, textarea {
+      display: block;
+      width: 100%;
+      margin-top: 10px;
+      font-size: 1rem;
+    }
+    input, select, textarea {
+      padding: 8px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+    button {
+      margin-top: 15px;
+      background-color: #e76f51;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #d65a3e;
+    }
+    .alert {
+      background-color: #f4a261;
+      padding: 10px;
+      border-radius: 4px;
+      margin-top: 10px;
+      color: #663c00;
+      font-weight: bold;
+    }
+    .dashboard {
+      width: 100%;
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 3px 8px rgb(0 0 0 / 0.2);
+    }
+    .dashboard h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    /* Responsive */
+    @media (max-width: 768px) {
+      main {
+        flex-direction: column;
+        align-items: center;
+      }
+      section {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AI-Powered Student Finance Manager</h1>
+    <p>Automate your expenses, track goals, and manage budgets effortlessly</p>
+  </header>
+  <main>
+    <section id="expense-categorization">
+      <h2>Expense Categorization</h2>
+      <label for="expense-desc">Expense Description</label>
+      <input type="text" id="expense-desc" placeholder="e.g., Textbooks, Coffee, Transport" />
+      <label for="expense-amount">Amount ($)</label>
+      <input type="number" id="expense-amount" placeholder="Enter amount spent" />
+      <button onclick="categorizeExpense()">Categorize Expense</button>
+      <div id="category-result" class="alert" style="display:none;"></div>
+    </section>
+
+    <section id="spending-prediction">
+      <h2>Predictive Spending Analysis</h2>
+      <label for="past-expenses">Enter Past 3 Month Total Expenses ($)</label>
+      <input type="number" id="past-expenses" placeholder="e.g., 1200" />
+      <button onclick="predictSpending()">Predict Next Month Spending</button>
+      <div id="prediction-result" class="alert" style="display:none;"></div>
+    </section>
+
+    <section id="financial-goals">
+      <h2>Financial Goal Tracking</h2>
+      <label for="goal-name">Goal Name</label>
+      <input type="text" id="goal-name" placeholder="e.g., Save for Laptop" />
+      <label for="goal-amount">Target Amount ($)</label>
+      <input type="number" id="goal-amount" placeholder="Enter target amount" />
+      <label for="current-saved">Current Amount Saved ($)</label>
+      <input type="number" id="current-saved" placeholder="Enter current saved amount" />
+      <button onclick="trackGoal()">Track Goal</button>
+      <div id="goal-status" class="alert" style="display:none;"></div>
+    </section>
+
+    <section id="budget-alerts">
+      <h2>Budget Alerts</h2>
+      <label for="monthly-budget">Set Monthly Budget ($)</label>
+      <input type="number" id="monthly-budget" placeholder="Enter your budget" />
+      <label for="current-spent">Amount Spent So Far ($)</label>
+      <input type="number" id="current-spent" placeholder="Enter amount spent so far" />
+      <button onclick="checkBudgetAlert()">Check Budget Status</button>
+      <div id="budget-alert" class="alert" style="display:none;"></div>
+    </section>
+  </main>
+
+  <div class="dashboard">
+    <h2>Financial Analytics Dashboard</h2>
+    <p><strong>Summary:</strong></p>
+    <ul id="dashboard-summary">
+      <li>Total Expenses Categorized: <span id="total-expenses">0</span></li>
+      <li>Predicted Next Month Spending: $<span id="dashboard-prediction">0</span></li>
+      <li>Active Financial Goals: <span id="active-goals">0</span></li>
+      <li>Budget Status: <span id="dashboard-budget-status">On Track</span></li>
+    </ul>
+  </div>
+
+  <script>
+    // Dummy functions for the AI-powered features simulation
+
+    let totalExpensesCount = 0;
+    let activeGoals = 0;
+
+    function categorizeExpense() {
+      const desc = document.getElementById('expense-desc').value.trim();
+      const amount = parseFloat(document.getElementById('expense-amount').value);
+      const resultDiv = document.getElementById('category-result');
+
+      if (!desc || isNaN(amount) || amount <= 0) {
+        resultDiv.style.display = 'block';
+        resultDiv.textContent = 'Please enter a valid description and amount.';
+        return;
+      }
+
+      // Simulated AI categorization logic (simple keyword match)
+      let category = 'Other';
+      const descLower = desc.toLowerCase();
+      if (descLower.includes('book')) category = 'Education';
+      else if (descLower.includes('coffee') || descLower.includes('food')) category = 'Food & Drink';
+      else if (descLower.includes('transport') || descLower.includes('bus') || descLower.includes('train')) category = 'Transport';
+      else if (descLower.includes('rent') || descLower.includes('housing')) category = 'Housing';
+
+      resultDiv.style.display = 'block';
+      resultDiv.textContent = `Expense categorized under: ${category}`;
+      totalExpensesCount++;
+      document.getElementById('total-expenses').textContent = totalExpensesCount;
+    }
+
+    function predictSpending() {
+      const past = parseFloat(document.getElementById('past-expenses').value);
+      const resultDiv = document.getElementById('prediction-result');
+      if (isNaN(past) || past <= 0) {
+        resultDiv.style.display = 'block';
+        resultDiv.textContent = 'Please enter a valid past expense amount.';
+        return;
+      }
+      // Basic predictive model: Assume 5% increase next month
+      const prediction = (past * 1.05).toFixed(2);
+      resultDiv.style.display = 'block';
+      resultDiv.textContent = `Predicted spending next month: $${prediction}`;
+      document.getElementById('dashboard-prediction').textContent = prediction;
+    }
+
+    function trackGoal() {
+      const goalName = document.getElementById('goal-name').value.trim();
+      const target = parseFloat(document.getElementById('goal-amount').value);
+      const saved = parseFloat(document.getElementById('current-saved').value);
+      const resultDiv = document.getElementById('goal-status');
+
+      if (!goalName || isNaN(target) || target <= 0 || isNaN(saved) || saved < 0) {
+        resultDiv.style.display = 'block';
+        resultDiv.textContent = 'Please enter valid goal details.';
+        return;
+      }
+
+      let progressPercent = ((saved / target) * 100).toFixed(1);
+      progressPercent = progressPercent > 100 ? 100 : progressPercent;
+
+      resultDiv.style.display = 'block';
+      resultDiv.textContent = `Goal "${goalName}" progress: ${progressPercent}%`;
+
+      activeGoals++;
+      document.getElementById('active-goals').textContent = activeGoals;
+    }
+
+    function checkBudgetAlert() {
+      const budget = parseFloat(document.getElementById('monthly-budget').value);
+      const spent = parseFloat(document.getElementById('current-spent').value);
+      const alertDiv = document.getElementById('budget-alert');
+      const statusSpan = document.getElementById('dashboard-budget-status');
+
+      if (isNaN(budget) || budget <= 0 || isNaN(spent) || spent < 0) {
+        alertDiv.style.display = 'block';
+        alertDiv.textContent = 'Please enter valid budget and spent amounts.';
+        return;
+      }
+
+      const remaining = budget - spent;
+      alertDiv.style.display = 'block';
+
+      if (remaining <= 0) {
+        alertDiv.textContent = 'Alert: You have exceeded your monthly budget!';
+        statusSpan.textContent = 'Over Budget';
+        statusSpan.style.color = 'red';
+      } else if (remaining <= budget * 0.1) {
+        alertDiv.textContent = `Warning: You are close to your budget limit. Remaining: $${remaining.toFixed(2)}`;
+        statusSpan.textContent = 'Near Budget Limit';
+        statusSpan.style.color = 'orange';
+      } else {
+        alertDiv.textContent = 'You are within your budget.';
+        statusSpan.textContent = 'On Track';
+        statusSpan.style.color = 'green';
+      }
+    }
+  </script>
+</body>
+</html>
